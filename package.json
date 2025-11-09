@@ -1,9 +1,11 @@
 {
   "name": "aion",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.0.1",
   "type": "module",
+  "main": "./electron/main.cjs",
   "scripts": {
+    "start": "electron .",
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview"

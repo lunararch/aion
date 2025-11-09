@@ -1,30 +1,62 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import { computed } from 'vue';
+import { database } from './services/database';
+import TimerDisplay from './components/TimerDisplay.vue'
+import TaskList from './components/TaskList.vue'
+import AddTask from './components/AddTask.vue'
+
+const activeTasks = computed(() => 
+  database.value.tasks.filter(t => !t.completed)
+)
 </script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div class="app-container">
+    <header>
+      <h1>⏱️ Aion</h1>
+      <p class="subtitle">Pomodoro Timer & Task Tracker</p>
+    </header>
+
+    <main>
+      <TimerDisplay />
+      
+      <section class="tasks-section">
+        <h2>Tasks</h2>
+        <AddTask />
+        <TaskList :tasks="activeTasks" />
+      </section>
+    </main>
   </div>
-  <HelloWorld msg="Vite + Vue" />
 </template>
 
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.app-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1rem;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
 }
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
+
+header h1 {
+  margin: 0;
+  font-size: 2.5em;
+}
+
+.subtitle {
+  color: #888;
+  margin: 0.5rem 0;
+}
+
+.tasks-section {
+  margin-top: 2rem;
+}
+
+.tasks-section h2 {
+  font-size: 1.5em;
+  margin-bottom: 1rem;
 }
 </style>
